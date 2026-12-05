@@ -32,9 +32,14 @@
                             plumBorder: '#FBCFE8',
                         },
                         tera: {
-                            slate: '#334155',
-                            slateLight: '#F1F5F9',
+                            slate: '#612D71',
+                            slateLight: '#F5EEF7',
+                            blue: '#182C65',
+                            magenta: '#C6317F',
                         }
+                    },
+                    backgroundImage: {
+                        'tera-gradient': 'linear-gradient(to bottom right, #182C65 20%, #612D71 50%, #C6317F 50%)',
                     },
                     boxShadow: {
                         'card': '0 4px 20px -2px rgba(0, 33, 71, 0.06), 0 2px 6px -1px rgba(0, 33, 71, 0.04)',
@@ -105,7 +110,7 @@
     <header class="bg-technion-blue text-white border-b-4 border-technion-ochre shadow-md">
         <div class="max-w-[1800px] mx-auto px-4 sm:px-10 py-6">
             <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-6">
-                <!-- Title & Subtitle -->
+                <!-- Logo, Title & Subtitle -->
                 <div class="max-w-2xl">
                     <div class="flex items-center gap-2 text-technion-ochre font-semibold text-xs tracking-widest uppercase mb-2">
                         <span>TERA</span>
@@ -119,6 +124,7 @@
                         Steps and responsibilities across the pipeline.
                     </p>
                 </div>
+                
 
                 <!-- Interactive Legend & Metadata -->
                 <div class="flex flex-col items-start xl:items-end gap-3">
@@ -137,20 +143,21 @@
                             TECHNION
                         </button>
 
-                        <button onclick="toggleRoleFilter('students')" data-role="students" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-technion-accent text-white hover:opacity-90 transition-all cursor-pointer">
-                            STUDENTS & OFFICES
-                        </button>
-
                         <button onclick="toggleRoleFilter('both')" data-role="both" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-technion-blue border-l-4 border-rambam-plum border-r-4 border-r-technion-blue hover:opacity-90 transition-all cursor-pointer">
                             BOTH PIs
                         </button>
 
-                        <button onclick="toggleRoleFilter('tera')" data-role="tera" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-700 text-white hover:opacity-90 transition-all cursor-pointer">
+                        <button onclick="toggleRoleFilter('tera')" data-role="tera" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-tera-slate text-white hover:opacity-90 transition-all cursor-pointer">
                             TERA
                         </button>
-                    </div>
+
+                        <button onclick="toggleRoleFilter('students')" data-role="students" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-technion-accent text-white hover:opacity-90 transition-all cursor-pointer">
+                            STUDENTS
+                        </button>
+
+                                            </div>
                     <div class="text-xs text-slate-400 font-medium">
-                        Draft v3 (Enhanced UI) • 30 November 2026
+                        Draft v4 (Enhanced User Interface) • 30 November 2026
                     </div>
                 </div>
             </div>
@@ -166,7 +173,7 @@
                 <!-- Stage Header -->
                 <div class="mb-4 pb-3 border-b-2 border-technion-blue flex items-baseline justify-between">
                     <div>
-                        <span class="block text-xs font-bold tracking-widest text-technion-ochre uppercase">Stage I</span>
+                        <span class="block text-[15px] font-bold tracking-widest text-technion-ochre uppercase">Stage I</span>
                         <h2 class="text-xl font-bold text-technion-blue">Project Initiation</h2>
                     </div>
                     
@@ -175,8 +182,8 @@
                 <!-- Card 1.1 -->
                 <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-shadow border border-slate-200/80 p-4">
                     <div class="flex items-center gap-2 mb-3">
-                        <span class="bg-technion-ochre/15 text-amber-800 font-bold text-xs px-2 py-0.5 rounded">1.1</span>
-                        <h3 class="font-bold text-technion-blue text-base">Research scoping & needs</h3>
+                        <span class="bg-technion-ochre/15 text-amber-800 font-bold text-[15px] px-2 py-0.5 rounded">1.1</span>
+                        <h3 class="font-bold text-technion-blue text-base">Research Scoping & Needs</h3>
                     </div>
                     <div class="space-y-2.5">
                         <!-- Step -->
@@ -185,7 +192,7 @@
                                 Initiating PI(s)
                             </span>
                             <p class="text-xs text-slate-700 leading-snug">
-                                Define the scope: problem <span class="text-technion-ochre font-bold">→</span> clinical need <span class="text-technion-ochre font-bold">→</span> research questions and hypothesis. Draft a one-page research concept.
+                                Define the research scope: problem <span class="text-technion-ochre font-bold">→</span> clinical need <span class="text-technion-ochre font-bold">→</span> research questions and hypothesis. Draft a one-page research concept.
                             </p>
                         
                         </div>
@@ -197,6 +204,11 @@
                             Tool
                         </span>
                         <span class="font-medium text-slate-600">One-page concept template</span>
+                        <a href="./TERA_Medical_AI_Research_Concept.docx" 
+                            download
+                            class="mt-2 block w-fit rounded-md bg-tera-slateLight px-3 py-1.5 text-xs font-semibold text-blue hover:opacity-90">
+                                Download Template (.docx)
+                            </a>
                     </div>
                 </div>
 
@@ -208,9 +220,20 @@
                 <!-- Card 1.2 -->
                 <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-shadow border border-slate-200/80 p-4">
                     <div class="flex items-center gap-2 mb-3">
-                        <span class="bg-technion-ochre/15 text-amber-800 font-bold text-xs px-2 py-0.5 rounded">1.2</span>
+                        <span class="bg-technion-ochre/15 text-amber-800 font-bold text-[15px] px-2 py-0.5 rounded">1.2</span>
                         <h3 class="font-bold text-technion-blue text-base">Research Feasibility: Data Access and Method Requirements</h3>
                     </div>
+
+                    <div class="step-row bg-tera-slateLight/60 rounded-lg p-2.5 border border-slate-200/60 flex items-start gap-2.5" data-roles="tera">
+                            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-tera-slate text-white mt-0.5">
+                                 TERA 
+                            </span>
+                            <p class="text-xs text-slate-700 leading-snug">
+                                Can be your compass for finding research partners • Intro to IT for feasibility checks • Guide for IRB-pathway, and other aspects of research onboarding.
+                            </p>
+                        </div>
+
+
                     <div class="space-y-2.5">
                        <div class="step-row bg-rambam-plumLight/60 rounded-lg p-2.5 border border-rambam-plumBorder/60 flex items-start gap-2.5" data-roles="rambam">
                             <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-rambam-plum text-white mt-0.5">
@@ -226,25 +249,11 @@
                                 Technion PI
                             </span>
                             <p class="text-xs text-slate-700 leading-snug">
-                                Define the algorithm goal and the engineering, computing, storage and security needs
+                                Define the algorithm goal and the engineering NEEDs for computing, storage, security, as well as for steps of model development (design, validation, piloting, deployment,  and monitoring of the model performance). 
                             </p>
                         </div>
-                        <div class="step-row bg-slate-50/80 rounded-lg p-2.5 border border-slate-100 flex items-start gap-2.5" data-roles="both rambam technion">
-                            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-white text-technion-blue border-y border-slate-200 border-l-4 border-l-rambam-plum border-r-4 border-r-technion-blue shadow-2xs mt-0.5">
-                                Both PIs
-                            </span>
-                            <p class="text-xs text-slate-700 leading-snug">
-                                Can ask for consultation with <strong class="font-semibold text-slate-900">TERA</strong> representative on any issue
-                            </p>
-                        </div>
-                        <div class="step-row bg-tera-slateLight/60 rounded-lg p-2.5 border border-slate-200/60 flex items-start gap-2.5" data-roles="tera">
-                            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-tera-slate text-white mt-0.5">
-                                TERA
-                            </span>
-                            <p class="text-xs text-slate-700 leading-snug">
-                                Can help with finding the possible partners • feasibility check with IT • advise on the IRB path, etc.
-                            </p>
-                        </div>
+                        
+                        
                     </div>
                     <!-- Tool Box -->
                     <div class="mt-3 pt-2.5 border-t border-dashed border-slate-200 flex items-center gap-2 text-xs text-slate-500">
@@ -264,7 +273,7 @@
                 <!-- Card 1.3 -->
                 <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-shadow border border-slate-200/80 p-4">
                     <div class="flex items-center gap-2 mb-3">
-                        <span class="bg-technion-ochre/15 text-amber-800 font-bold text-xs px-2 py-0.5 rounded">1.3</span>
+                        <span class="bg-technion-ochre/15 text-amber-800 font-bold text-[15px] px-2 py-0.5 rounded">1.3</span>
                         <h3 class="font-bold text-technion-blue text-base">Collaboration Path</h3>
                     </div>
                     <div class="space-y-2.5">
@@ -273,7 +282,7 @@
                                 Both PIs
                             </span>
                             <p class="text-xs text-slate-700 leading-snug">
-                                Agree on roles, timeline, budget split, IP weight (if relevant) • choose the collaboration type (full or sponsored)
+                                Agree with your partner(s) on roles, responsibilities, timeline, budget split, IP weight (if relevant) • choose the collaboration type (full or sponsored)
                             </p>
                         </div>
                         <div class="step-row bg-tera-slateLight/60 rounded-lg p-2.5 border border-slate-200/60 flex items-start gap-2.5" data-roles="tera">
@@ -287,15 +296,30 @@
                             </div>
                         </div>
                     </div>
-                    <!-- Tool Box -->
-                    <div class="mt-3 pt-2.5 border-t border-dashed border-slate-200 flex items-center gap-2 text-xs text-slate-500">
-                        <span class="inline-flex items-center gap-1 font-bold text-[10px] uppercase tracking-wider text-slate-400 bg-slate-100 px-2 py-0.5 rounded">
-                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                            Tool
-                        </span>
-                        <span class="font-medium text-slate-600">Collaboration agreement options</span>
-                    </div>
-                </div>
+
+<!-- Tool Box -->
+                    <div class="mt-3 grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-x-3 gap-y-3 pt-2.5 border-t border-dashed border-slate-200 text-xs text-slate-500">
+    <span class="col-span-2 inline-flex w-fit items-center gap-1 font-bold text-[10px] uppercase tracking-wider text-slate-400 bg-slate-100 px-2 py-0.5 rounded">
+        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+        </svg>
+        Tools
+    </span>
+
+    <span class="font-medium text-slate-600">Collaboration agreement options</span>
+    <p>
+        Examples of agreement types for general reference. <strong>The Tech Transfer Department will provide you the appropriate document.</strong> 
+    </p>
+
+    <span class="font-medium text-slate-600">Test-Run Your Research Draft with an AI Reviewer</span>
+    <p>
+        Upload your research proposal draft to spot weak points and get actionable feedback.<br>
+        <strong>THIS IS NOT A SUBMISSION.</strong>
+        Submit your proposal through the official submission portal.
+    </p>
+</div>
+
+
 
                 <!-- Connector -->
                 <div class="connector-arrow">
@@ -309,7 +333,7 @@
                     </span>
                     <div class="bg-white rounded-xl shadow-xs border border-technion-ochreBorder/60 p-4 mt-1">
                         <div class="flex items-center gap-2 mb-3">
-                            <span class="bg-technion-ochre/20 text-amber-900 font-bold text-xs px-2 py-0.5 rounded" title="Renumbered from 1.3 in draft">1.4</span>
+                            <span class="bg-technion-ochre/20 text-amber-900 font-bold text-[15px] px-2 py-0.5 rounded" title="Renumbered from 1.3 in draft">1.4</span>
                             <h3 class="font-bold text-technion-blue text-base">Students involvement</h3>
                         </div>
                         <div class="space-y-2.5">
@@ -318,7 +342,7 @@
                                     Both PIs
                                 </span>
                                 <p class="text-xs text-slate-700 leading-snug">
-                                    Start preparing student access for Stage III, ask TERA for guidance
+                                    Start preparing student access for Stage III "Student onboarding", ask TERA for guidance
                                 </p>
                             </div>
                         </div>
@@ -357,7 +381,7 @@
                 <!-- Stage Header -->
                 <div class="mb-4 pb-3 border-b-2 border-technion-blue flex items-baseline justify-between">
                     <div>
-                        <span class="block text-xs font-bold tracking-widest text-technion-ochre uppercase">Stage II</span>
+                        <span class="block text-[15px] font-bold tracking-widest text-technion-ochre uppercase">Stage II</span>
                         <h2 class="text-xl font-bold text-technion-blue">Regulatory & Ethics</h2>
                     </div>
                    
@@ -366,8 +390,8 @@
                 <!-- Card 2.1 -->
                 <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-shadow border border-slate-200/80 p-4">
                     <div class="flex items-center gap-2 mb-3">
-                        <span class="bg-technion-ochre/15 text-amber-800 font-bold text-xs px-2 py-0.5 rounded">2.1</span>
-                        <h3 class="font-bold text-technion-blue text-base">IRB review</h3>
+                        <span class="bg-technion-ochre/15 text-amber-800 font-bold text-[15px] px-2 py-0.5 rounded">2.1</span>
+                        <h3 class="font-bold text-technion-blue text-base">IRB Review</h3>
                     </div>
                     <div class="space-y-2.5">
                         <div class="step-row bg-slate-50/80 rounded-lg p-2.5 border border-slate-100 flex items-start gap-2.5" data-roles="both rambam technion">
@@ -421,7 +445,7 @@
                             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                             Tool
                         </span>
-                        <span class="font-medium text-slate-600">Protocol template • Ethics pathway guide • IRB meeting dates</span>
+                        <span class="font-medium text-slate-600">Protocol template • Ethics pathway guide • Patient Confidentiality and Data Security Form for Technion PI and student to be add to Rambam IRB submission • IRB meeting dates</span>
                     </div>
                 </div>
 
@@ -437,8 +461,8 @@
                     </span>
                     <div class="bg-white rounded-xl shadow-xs border border-technion-ochreBorder/60 p-4 mt-1">
                         <div class="flex items-center gap-2 mb-3">
-                            <span class="bg-technion-ochre/20 text-amber-900 font-bold text-xs px-2 py-0.5 rounded">2.2</span>
-                            <h3 class="font-bold text-technion-blue text-base">Collaboration agreement</h3>
+                            <span class="bg-technion-ochre/20 text-amber-900 font-bold text-[15px] px-2 py-0.5 rounded">2.2</span>
+                            <h3 class="font-bold text-technion-blue text-base">Collaboration Agreement</h3>
                         </div>
                         <div class="space-y-2.5">
                             <div class="step-row bg-slate-50/80 rounded-lg p-2.5 border border-slate-100 flex items-start gap-2.5" data-roles="both rambam technion">
@@ -446,10 +470,10 @@
                                     Both PIs
                                 </span>
                                 <p class="text-xs text-slate-700 leading-snug">
-                                    Inform the technology transfer officers of what you and your collaborator agreed on, and ask the form to complete based on each party’s contribution to the project <strong class="font-semibold text-slate-900">DTA</strong> (Data Transfer Agreement) or/and <strong class="font-semibold text-slate-900">IP</strong> (Intelectual Property) for patent outcome 
+                                    Inform the Technology Transfer Officers of what you and your collaborator agreed on based on each party’s contribution to the project <strong class="font-semibold text-slate-900">DTA</strong> (Data Transfer Agreement) or/and <strong class="font-semibold text-slate-900">IP</strong> (Intelectual Property) for patent outcome, then ask the sutable form to complete your research project details 
                                 </p>
                             </div>
-                            <div class="step-row bg-rambam-plumLight/60 rounded-lg p-2.5 border border-rambam-plumBorder/60 flex items-start gap-2.5" data-roles="rambam students">
+                            <div class="step-row bg-rambam-plumLight/60 rounded-lg p-2.5 border border-rambam-plumBorder/60 flex items-start gap-2.5" data-roles="rambam">
                                 <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-rambam-plum text-white mt-0.5">
                                     Rambam Med-Tech
                                 </span>
@@ -457,9 +481,9 @@
                                     Authorises and signs
                                 </p>
                             </div>
-                            <div class="step-row bg-technion-light/50 rounded-lg p-2.5 border border-blue-100 flex items-start gap-2.5" data-roles="technion students">
-                                <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-technion-accent text-white mt-0.5">
-                                    Technion T3
+                            <div class="step-row bg-technion-light/50 rounded-lg p-2.5 border border-blue-100 flex items-start gap-2.5" data-roles="technion">
+                                <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-technion-blue text-white mt-0.5">
+                                    Technion T-Tech
                                 </span>
                                 <p class="text-xs text-slate-700 leading-snug">
                                     Authorises and signs
@@ -485,7 +509,7 @@
                 <!-- Card 2.3 -->
                 <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-shadow border border-slate-200/80 p-4">
                     <div class="flex items-center gap-2 mb-3">
-                        <span class="bg-technion-ochre/15 text-amber-800 font-bold text-xs px-2 py-0.5 rounded">2.3</span>
+                        <span class="bg-technion-ochre/15 text-amber-800 font-bold text-[15px] px-2 py-0.5 rounded">2.3</span>
                         <h3 class="font-bold text-technion-blue text-base">Final approval & budget</h3>
                     </div>
                     <div class="space-y-2.5">
@@ -535,7 +559,7 @@
                 <!-- Stage Header -->
                 <div class="mb-4 pb-3 border-b-2 border-technion-blue flex items-baseline justify-between">
                     <div>
-                        <span class="block text-xs font-bold tracking-widest text-technion-ochre uppercase">Stage III</span>
+                        <span class="block text-[15px] font-bold tracking-widest text-technion-ochre uppercase">Stage III</span>
                         <h2 class="text-xl font-bold text-technion-blue">Student Onboarding & Hub</h2>
                     </div>
                     
@@ -544,8 +568,8 @@
                 <!-- Card 3.1 -->
                 <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-shadow border border-slate-200/80 p-4">
                     <div class="flex items-center gap-2 mb-3">
-                        <span class="bg-technion-ochre/15 text-amber-800 font-bold text-xs px-2 py-0.5 rounded">3.1</span>
-                        <h3 class="font-bold text-technion-blue text-base">Student onboarding</h3>
+                        <span class="bg-technion-ochre/15 text-amber-800 font-bold text-[15px] px-2 py-0.5 rounded">3.1</span>
+                        <h3 class="font-bold text-technion-blue text-base">Student Onboarding</h3>
                     </div>
                     <div class="space-y-2.5">
                         <div class="step-row bg-technion-light/50 rounded-lg p-2.5 border border-blue-100 flex items-start gap-2.5" data-roles="students">
@@ -553,15 +577,15 @@
                                 Students
                             </span>
                             <p class="text-xs text-slate-700 leading-snug">
-                                Complete Rambam HR (Human Resourses) onboarding requierments: vaccinations by Ministry of Health policy, police form, privacy and information-security forms
+                                Complete Rambam HR (Human Resourses) onboarding requierments: vaccination requierment by Ministry of Health policy, police form, privacy and information-security forms
                             </p>
                         </div>
-                        <div class="step-row bg-technion-light/50 rounded-lg p-2.5 border border-blue-100 flex items-start gap-2.5" data-roles="students">
-                            <span class="shrink-0 inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider bg-technion-accent text-white mt-0.5">
+                        <div class="step-row bg-tera-slateLight rounded-lg p-2.5 border border-slate-200 flex items-start gap-2.5" data-roles="tera">
+                            <span class="shrink-0 rounded bg-tera-slate px-2 py-0.5 text-[10px] font-bold text-white">
                                 TERA
                             </span>
                             <p class="text-xs text-slate-700 leading-snug">
-                                Will sign and deliver all completed documents to <strong class="font-semibold text-slate-900">HR</strong>
+                                Will sign and deliver all completed documents to <strong class="font-semibold text-slate-900">Rambam HR</strong> department
                             </p>
                         </div>
                     </div>
@@ -571,7 +595,7 @@
                             <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                             Tool
                         </span>
-                        <span class="font-medium text-slate-600">Onboarding checklist • Confidentiality and patient-data forms</span>
+                        <span class="font-medium text-slate-600">Student Onboarding checklist • USER opening guide • Patient Confidentiality and Data Security Guide</span>
                     </div>
                 </div>
 
@@ -583,8 +607,8 @@
                 <!-- Card 3.2 -->
                 <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-shadow border border-slate-200/80 p-4">
                     <div class="flex items-center gap-2 mb-3">
-                        <span class="bg-technion-ochre/15 text-amber-800 font-bold text-xs px-2 py-0.5 rounded">3.2</span>
-                        <h3 class="font-bold text-technion-blue text-base">System access</h3>
+                        <span class="bg-technion-ochre/15 text-amber-800 font-bold text-[15px] px-2 py-0.5 rounded">3.2</span>
+                        <h3 class="font-bold text-technion-blue text-base">System Access</h3>
                     </div>
                     <div class="space-y-2.5">
                         <div class="step-row bg-tera-slateLight/60 rounded-lg p-2.5 border border-slate-200/60 flex items-start gap-2.5" data-roles="tera">
@@ -628,7 +652,7 @@
                 <!-- Stage Header -->
                 <div class="mb-4 pb-3 border-b-2 border-technion-blue flex items-baseline justify-between">
                     <div>
-                        <span class="block text-xs font-bold tracking-widest text-technion-ochre uppercase">Stage IV</span>
+                        <span class="block text-[15px] font-bold tracking-widest text-technion-ochre uppercase">Stage IV</span>
                         <h2 class="text-xl font-bold text-technion-blue">Research Kickoff</h2>
                     </div>
                     
@@ -637,7 +661,7 @@
                 <!-- Card 4.1 -->
                 <div class="bg-white rounded-xl shadow-card hover:shadow-card-hover transition-shadow border border-slate-200/80 p-4">
                     <div class="flex items-center gap-2 mb-3">
-                        <span class="bg-technion-ochre/15 text-amber-800 font-bold text-xs px-2 py-0.5 rounded">4.1</span>
+                        <span class="bg-technion-ochre/15 text-amber-800 font-bold text-[15px] px-2 py-0.5 rounded">4.1</span>
                         <h3 class="font-bold text-technion-blue text-base">Now You Can Start the Research</h3>
                     </div>
                     <div class="space-y-2.5">
